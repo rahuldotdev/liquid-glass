@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  font-size: 120%;
+  --bg-img: url(https://images.unsplash.com/photo-1536147116438-62679a5e01f2?w=1920);
+  --btn-lg-radius: 60px;
+  --btn-width: 300px;
+  --btn-height: 56px;
+}
+
+body {
+  background: var(--bg-img) center 30% / cover no-repeat;
+  background-color: #333;
+  font-family: Nunito, sans-serif;
+  margin: 0;
+}
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  font: inherit;
+  border: 0;
+  background-color: transparent;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  width: var(--btn-width);
+  height: var(--btn-height);
+  max-width: 100%;
+  border-radius: var(--btn-lg-radius);
+  box-shadow: 0 0 24px 4px hsl(240deg 75% 25% / 15%);
+}
+
+.btn--rounded {
+  max-width: var(--btn-height);
+  height: var(--btn-height);
+}
+
+.btn .btn__filter {
+  backdrop-filter: url(#liquid-glass-button) brightness(150%);
+}
+
+.btnx:hover .btn__filter {
+  backdrop-filter: url(#liquid-glass-button-hover) brightness(200%);
+}
+
+.btn__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 2rem;
+  color: white;
+  font-weight: bold;
+  background-color: hsl(0 100% 100% / 15%);
+}
+
+.btn__content,
+.btn__filter {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: hsl(0 0 0 / 30%);
+}
